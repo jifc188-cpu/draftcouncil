@@ -1,0 +1,19 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# JetBrains IDE local state (keep .junie/ guidelines, ignore workspace files)
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/shelf/
+*.iml
+
+# Node (not required to run; only if tooling is added later)
+node_modules/
+npm-debug.log*
+
+# Local scratch
+*.log
+.tmp/

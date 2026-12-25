@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DraftCouncil — Multi-Agent LoL Draft Advisor</title>
+<meta name="description" content="Three AI agents debate your League of Legends draft in the open — scouting counters, modeling team curves, and coaching the next pick.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="logo" aria-hidden="true">⚖️</div>
+    <div>
+      <h1>Draft<span>Council</span></h1>
+      <p class="tagline">Three AI agents debate your draft in the open — Scout reads the counters,
+      Analyst models the curves, Coach calls the next pick.</p>
+    </div>
+  </div>
+  <div class="agent-strip">
+    <div class="agent-chip scout"><span class="dot"></span><strong>Scout</strong> counter matchups</div>
+    <div class="agent-chip analyst"><span class="dot"></span><strong>Analyst</strong> comp curves &amp; scores</div>
+    <div class="agent-chip coach"><span class="dot"></span><strong>Coach</strong> next pick &amp; game plan</div>
+  </div>
+</header>
+
+<main>
+  <section class="draft-board" aria-label="Draft board">
+    <div class="team ally">
+      <h2><span class="team-badge blue"></span> Your Team</h2>
+      <div class="slots" id="ally-slots"></div>
+    </div>
+
+    <div class="versus" aria-hidden="true">VS</div>
+
+    <div class="team enemy">
+      <h2><span class="team-badge red"></span> Enemy Team</h2>
+      <div class="slots" id="enemy-slots"></div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <button id="convene" class="primary">⚖️ Convene the Council</button>
+    <button id="preset" class="ghost">Load example draft</button>
+    <button id="random" class="ghost">Random draft</button>
+    <button id="clear" class="ghost danger">Clear all</button>
+    <p class="hint" id="hint">Click any slot to pick a champion. Empty slots are fine — the council
+    advises on the next pick for your first open role.</p>
+  </section>
+
+  <section id="picker" class="picker hidden" aria-label="Champion picker">
+    <div class="picker-head">
+      <h3 id="picker-title">Pick a champion</h3>
+      <input id="picker-search" type="search" placeholder="Search champions…" autocomplete="off">
+      <div class="picker-filters" id="picker-filters"></div>
+      <button id="picker-close" class="ghost small">✕ Close</button>
+    </div>
+    <div class="picker-grid" id="picker-grid"></div>
+  </section>
+
+  <section id="council" class="council hidden" aria-label="Council debate" aria-live="polite">
+    <h2 class="council-title">🏛️ The Council Convenes</h2>
+    <div id="debate"></div>
+    <div id="verdict"></div>
+  </section>
+
+  <footer>
+    <p>DraftCouncil is an advisor, not a predictor — it shows its reasoning so you can judge.
+    Champion ratings are hand-curated sample data for this MVP, not official Riot Games data.
+    Built for the Cloud9 × JetBrains Hackathon 2026 (Category 2: LoL).</p>
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
